@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>爱心提示</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        .tip {
+            position: absolute;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-family: "微软雅黑";
+            transition: all 0.5s;
+        }
+    </style>
+</head>
+<body>
+<script>
+    // 模拟爱心坐标计算（简化版，大致形状）
+    function heartX(t, size) { return size * 16 * (Math.sin(t) ** 3); }
+    function heartY(t, size) { return -size * (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)); }
+
+    // 显示提示函数
+    function showWarmTip(x, y, delay) {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                const div = document.createElement('div');
+                div.className = 'tip';
+                const tips = ['顺顺利利','早点休息','愿所有烦恼都消失','别熬夜','今天过得开心嘛','天冷了，多穿衣服'];
+                const bgColors = ['lightpink','skyblue','lightgreen','lavender','lightyellow','plum','coral','bisque','aquamarine','mistyrose','honeydew','lavenderblush','oldlace'];
+                div.innerText = tips[Math.floor(Math.random()*tips.length)];
+                div.style.backgroundColor = bgColors[Math.floor(Math.random()*bgColors.length)];
+                div.style.left = x + 'px';
+                div.style.top = y + 'px';
+                document.body.appendChild(div);
+                // 简单动画后移除
+                setTimeout(() => {
+                    div.style.opacity = 0;
+                    setTimeout(() => div.remove(), 500);
+                    resolve();
+                }, 3000);
+            }, delay);
+        });
+    }
+
+    // 主逻辑：生成爱心点并显示弹窗
+    async function init() {
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        const heartPoints = [];
+        for (let i = 0; i < 320; i += 8) {
+            let t = i / 100;
+            let x = heartX(t, 15);
+            let y = heartY(t, 15);
+            heartPoints.push({x, y});
+        }
+        let delay = 0;
+        for (let point of heartPoints) {
+            let screenX = screenWidth/2 + point.x;
+            let screenY = screenHeight/2 + point.y;
+            await showWarmTip(screenX, screenY, delay);
+            delay += 100; // 延迟递增
+        }
+    }
+    init();
+</script>
+</body>
+</html>
