@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>满屏心意</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; }
+        .text { 
+            position: absolute; 
+            color: #ff69b4; 
+            font-size: 24px; 
+            font-weight: bold; 
+            pointer-events: none; 
+            animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-30px) rotate(5deg); opacity: 0.8; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 要显示的文字
+        const texts = ['我想你了', '我喜欢你', '我们和好吧'];
+        // 生成文字的数量和间隔
+        const count = 50;
+        const interval = 300;
+
+        // 创建文字元素并添加到页面
+        function createText() {
+            const text = document.createElement('div');
+            text.className = 'text';
+            // 随机选择文字
+            text.textContent = texts[Math.floor(Math.random() * texts.length)];
+            // 随机位置
+            text.style.left = Math.random() * 100 + 'vw';
+            text.style.top = Math.random() * 100 + 'vh';
+            // 随机动画延迟和大小
+            text.style.animationDelay = Math.random() * 5 + 's';
+            text.style.fontSize = (Math.random() * 16 + 16) + 'px';
+            document.body.appendChild(text);
+            
+            // 一段时间后移除，避免页面卡顿
+            setTimeout(() => {
+                text.remove();
+            }, 10000);
+        }
+
+        // 初始生成和定时生成
+        for (let i = 0; i < count; i++) createText();
+        setInterval(createText, interval);
+    </script>
+</body>
+</html>
