@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>💫 呈言致昕桐的心意 💫</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            overflow: hidden;
+            background: #000;
+            cursor: none; /* 隐藏默认鼠标 */
+        }
+        /* 爱心样式（多尺寸+多色） */
+        .heart {
+            position: absolute;
+            background: #ff4081;
+            transform: rotate(45deg);
+            mix-blend-mode: screen; /* 颜色混合更柔和 */
+            pointer-events: none;
+            animation: float 3s infinite ease-in-out;
+        }
+        /* 鼠标小爱心指针 */
+        .cursor {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            transform: rotate(45deg) translate(-50%, -50%);
+            z-index: 100;
+            pointer-events: none;
+        }
+        /* 名字标签（角落悬浮） */
+        .name-tag {
+            position: absolute;
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 1.2em;
+            z-index: 100;
+            text-shadow: 0 0 12px rgba(255,255,255,0.6);
+        }
+        .tag-chengyan { top: 20px; left: 20px; }
+        .tag-xintong { top: 20px; right: 20px; }
+        /* 核心文案（居中简洁） */
+        .love-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 1.6em;
+            text-align: center;
+            line-height: 2;
+            z-index: 100;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+        /* 自适应调整 */
+        @media (max-width: 768px) {
+            .love-text { font-size: 1.3em; line-height: 1.8; }
+            .name-tag { font-size: 1em; }
+        }
+        /* 爱心浮动动画 */
+        @keyframes float {
+            0% { transform: rotate(45deg) translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: rotate(45deg) translateY(-30px) scale(1.4); opacity: 1; }
+            100% { transform: rotate(45deg) translateY(0) scale(1); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 名字标签（固定保留） -->
+    <div class="name-tag tag-chengyan">呈言</div>
+    <div class="name-tag tag-xintong">昕桐</div>
+
+    <!-- 鼠标小爱心指针 -->
+    <div class="cursor"></div>
+
+    <!-- 精简核心文案 -->
+    <div class="love-text">
+        我要给你很多很多的爱<br>
+        我们要和好<br>
+        不要吵架不要分开<br>
+        都要好好的
+    </div>
+
+    <!-- 爱心生成逻辑（最大化数量） -->
+    <script>
+        // 配置项（多色+多尺寸爱心）
+        const config = {
+            colors: ['#ff4081', '#ffeb3b', '#03a9f4', '#4caf50', '#9c27b0', '#ff9800', '#f44336'],
+            sizes: [8, 10, 12, 14, 16], // 爱心多尺寸，更有层次感
+            total: 300, // 爱心总数（满屏效果）
+            speedRange: [2, 4] // 动画速度范围
+        };
+
+        // 生成单颗爱心
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            // 随机颜色
+            heart.style.background = config.colors[Math.floor(Math.random() * config.colors.length)];
+            // 随机尺寸
+            const size = config.sizes[Math.floor(Math.random() * config.sizes.length)];
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            // 随机位置（全屏覆盖）
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            // 随机动画速度+延迟（避免同步）
+            const speed = Math.random() * (config.speedRange[1] - config.speedRange[0]) + config.speedRange[0];
+            const delay = Math.random() * 3;
+            heart.style.animationDuration = `${speed}s`;
+            heart.style.animationDelay = `${delay}s`;
+            document.body.appendChild(heart);
+        }
+
+        // 批量生成爱心（300颗）
+        function fillHearts() {
+            for (let i = 0; i < config.total; i++) {
+                createHeart();
+            }
+            // 定时补充爱心（防止视觉断层）
+            setInterval(createHeart, 500);
+        }
+
+        // 鼠标跟随交互
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor');
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+            // 鼠标位置额外生成大爱心（强化交互）
+            const bigHeart = document.createElement('div');
+            bigHeart.className = 'heart';
+            bigHeart.style.background = config.colors[Math.floor(Math.random() * config.colors.length)];
+            bigHeart.style.width = '20px';
+            bigHeart.style.height = '20px';
+            bigHeart.style.left = `${e.clientX}px`;
+            bigHeart.style.top = `${e.clientY}px`;
+            bigHeart.style.animation = 'float 2s 1 ease-out';
+            document.body.appendChild(bigHeart);
+            // 2秒后移除临时大爱心
+            setTimeout(() => bigHeart.remove(), 2000);
+        });
+
+        // 页面加载初始化
+        window.onload = fillHearts;
+    </script>
+</body>
+</html>
